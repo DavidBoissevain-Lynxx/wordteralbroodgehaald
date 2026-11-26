@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/card";
 import { supabase } from "@/lib/supabase";
 
-// A Client Component: this runs in the browser, so it can react to clicks.
+// Client Component: draait in de browser, zodat de pagina kan reageren op klikken.
 export function BreadCard({ initialValue }:
   {
     initialValue: boolean
@@ -23,25 +23,29 @@ export function BreadCard({ initialValue }:
 
   const [isGettingBread, setIsGettingBread] = useState(initialValue);
 
-  // When a colleague clicks, the database tells us and we update the button.
+  // Als een collega klikt, meldt de database dat en passen we de knop aan.
   useEffect(() => {
-    const channel = supabase
-      .channel("bread")
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "bread" },
-        (change) => setIsGettingBread(change.new.is_getting_bread),
-      )
-      .subscribe();
+    // Maak een open verbinding met Supabase aan.
+    const channel = supabase.channel("bread");
 
+    // Luister naar elke update en zet de knop op de nieuwe waarde.
+    channel.on(
+      "postgres_changes",
+      { event: "UPDATE", schema: "public", table: "bread" },
+      (change) => setIsGettingBread(change.new.is_getting_bread),
+    );
+
+    // Open de websocket verbinding en begin te luisteren.
+    channel.subscribe();
+
+    // Sluit de verbinding als de pagina sluit.
     return () => {
       supabase.removeChannel(channel);
     };
   }, []);
 
-  // When you click, the button changes right away and the API saves the new status.
-  async function toggle() {
-    // Confetti when you offer to get bread, not when you cancel.
+  // Roept de API aan als je klikt op de brood halen.
+  async function toggleGettingBread() {
     if (!isGettingBread) confetti();
 
     setIsGettingBread(!isGettingBread);
@@ -78,7 +82,7 @@ export function BreadCard({ initialValue }:
           variant={isGettingBread ? "outline" : "default"}
           size="lg"
           className="w-full cursor-pointer"
-          onClick={toggle}
+          onClick={toggleGettingBread}
         >
           {isGettingBread ? "Toch niet" : "Ik haal brood!"}
         </Button>

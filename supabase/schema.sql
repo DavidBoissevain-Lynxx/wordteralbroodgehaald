@@ -1,6 +1,6 @@
--- Paste this file into the Supabase SQL Editor and press Run.
+-- Plak dit bestand in de Supabase SQL Editor en klik op Run.
 
--- One table with one row: is someone getting the bread?
+-- Eén tabel met één rij: haalt iemand brood?
 create table public.bread (
   id int primary key,
   is_getting_bread boolean not null default false
@@ -8,26 +8,30 @@ create table public.bread (
 
 insert into public.bread (id) values (1);
 
--- The browser key is public, so the database itself decides what is allowed.
+-- Zet row level security aan: zonder policy mag niemand rijen lezen of aanpassen.
 alter table public.bread enable row level security;
 
+-- Geef de rol anon (de publishable key) leesrecht op de tabel
+-- en schrijfrecht op alleen de kolom is_getting_bread.
 grant select, update (is_getting_bread) on public.bread to anon;
 
+-- Policy: anon mag alle rijen lezen.
 create policy "Everyone can read"
   on public.bread for select
   to anon
   using (true);
 
+-- Policy: anon mag alle rijen aanpassen, naar elke waarde.
 create policy "Everyone can update"
   on public.bread for update
   to anon
   using (true)
   with check (true);
 
--- Tell open browsers when this table changes.
+-- Stuur wijzigingen in deze tabel via Realtime naar open browsers.
 alter publication supabase_realtime add table public.bread;
 
--- Every night at 03:00 GMT the button goes back to Nee.
+-- Elke nacht om 03:00 GMT springt de knop terug naar Nee.
 create extension pg_cron with schema pg_catalog;
 
 select cron.schedule(

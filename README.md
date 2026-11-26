@@ -1,6 +1,6 @@
 # Wordt er al brood gehaald?
 
-A full-stack example for beginners. Everyone sees one big button: red **NEE**, or green **JA!** when a colleague is getting the bread.
+A full-stack example for beginners built around the idea to signal within Lynxx if and when bread is being fetched by colleagues.
 
 Built with Next.js, Supabase, Tailwind CSS and shadcn/ui.
 
@@ -33,7 +33,7 @@ In Next.js, every folder in `app` with a `page.tsx` becomes a URL, so `app/info/
 
 ## What happens when you click
 
-1. **You click:** `toggle` in [bread-card.tsx](components/home/bread-card.tsx) calls `setIsGettingBread`, and React redraws the button straight away.
+1. **You click:** `toggleGettingBread` in [bread-card.tsx](components/home/bread-card.tsx) calls `setIsGettingBread`, and React redraws the button straight away.
 2. **It is saved:** the same function sends a request to [the API](app/api/bread/route.ts), and the API updates the row in the database on the server.
 3. **Everyone hears it:** Supabase announces the change, and the `useEffect` in each open browser calls `setIsGettingBread` with the new value.
 4. **Someone opens the page later:** [page.tsx](app/page.tsx) reads the value on the server and passes it to the component as a prop.
