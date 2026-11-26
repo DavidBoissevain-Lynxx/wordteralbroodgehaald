@@ -2,11 +2,9 @@ import Link from "next/link";
 
 // All the text on this page. Add a line here and it appears on the page.
 const rules = [
-  "Deze site is gebakken op 180 graden.",
+  "Dit is de privacy pagina.",
   "Wij bewaren niets, alleen de kruimels die op tafel blijven liggen.",
   "Cookies hebben we niet, alleen schuddenbuikjes.",
-  "Je privacy is heilig, net als het laatste eitje.",
-  "Wie klikt en geen brood haalt, is geband van potjes foos.",
   "Alle rechten voorbehouden aan de kaasschaaf.",
 ];
 
