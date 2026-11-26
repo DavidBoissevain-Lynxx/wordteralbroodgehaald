@@ -21,6 +21,7 @@ export function BreadCard({ initialValue }:
   }
 ) {
 
+  // Houdt bij wat de waarde is van isGettingBread
   const [isGettingBread, setIsGettingBread] = useState(initialValue);
 
   // Als een collega klikt, meldt de database dat en passen we de knop aan.
